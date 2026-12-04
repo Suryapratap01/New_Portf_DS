@@ -533,9 +533,262 @@
       }
 
       .projects-grid {
+        display: flex;
+        width: 100%;
+        align-items: stretch;
+        transition: transform 650ms cubic-bezier(0.22, 0.72, 0.2, 1);
+        will-change: transform;
+      }
+
+      .projects-viewport {
+        overflow: hidden;
+        padding: 6px 0 20px;
+        margin: -6px 0 -20px;
+      }
+
+      .project-card {
+        flex: 0 0 100%;
+      }
+
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 21px;
+      }
+
+      .carousel-arrow,
+      .carousel-autoplay,
+      .carousel-dot {
+        display: inline-flex;
+        min-width: 42px;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          border-color 180ms ease,
+          background 180ms ease,
+          color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .carousel-arrow:hover,
+      .carousel-autoplay:hover,
+      .carousel-dot:hover {
+        transform: translateY(-2px);
+        border-color: #b7c9e2;
+        background: #f0f5ff;
+      }
+
+      .carousel-autoplay {
+        min-width: 76px;
+        padding-inline: 14px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .carousel-dots {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .carousel-dot {
+        position: relative;
+        min-width: 32px;
+        min-height: 32px;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
+      .carousel-dot::before {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #c9d3e1;
+        content: "";
+        transition:
+          width 180ms ease,
+          background 180ms ease;
+      }
+
+      .carousel-dot[aria-current="true"] {
+        border: 0;
+        background: transparent;
+      }
+
+      .carousel-dot[aria-current="true"]::before {
+        width: 20px;
+        background: var(--green-deep);
+      }
+
+      .skill-rail {
+        overflow-x: auto;
+        padding: 8px;
+        margin-bottom: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgb(255 255 255 / 82%);
+        scrollbar-width: none;
+      }
+
+      .skill-rail::-webkit-scrollbar {
+        display: none;
+      }
+
+      .skill-rail-list {
+        display: flex;
+        width: max-content;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .skill-rail-item {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
+        min-width: 70px;
+        min-height: 60px;
+        justify-items: center;
+        align-content: center;
+        gap: 3px;
+        padding: 6px;
+        border-radius: 11px;
+        color: #53647b;
+        font-size: 9px;
+        font-weight: 700;
+        animation: skill-slide-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: calc(var(--skill-index) * 70ms);
+        animation-play-state: paused;
+      }
+
+      .skill-rail.is-visible .skill-rail-item {
+        animation-play-state: running;
+      }
+
+      .skill-rail-item svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .skill-docker { color: #168bd2; }
+      .skill-python { color: #3174a5; }
+      .skill-azure { color: #1686ce; }
+      .skill-fastapi { color: #079688; }
+      .skill-git { color: #e65b3f; }
+      .skill-sql { color: #536ea5; }
+
+      @keyframes skill-slide-in {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .certificate-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .certificate-card {
+        position: relative;
+        min-height: 170px;
+        padding: 24px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: 0 8px 24px rgb(20 34 56 / 4%);
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease,
+          border-color 220ms ease;
+      }
+
+      .certificate-card:hover {
+        transform: translateY(-4px);
+        border-color: #c5d5eb;
+        box-shadow: 0 16px 34px rgb(20 34 56 / 9%);
+      }
+
+      .certificate-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .certificate-award {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 12px;
+        background: #edf3ff;
+        color: #315fae;
+      }
+
+      .certificate-award svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .certificate-date,
+      .certificate-issuer {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .certificate-card h3 {
+        margin-bottom: 4px;
+        font-size: 17px;
+        letter-spacing: -0.035em;
+        line-height: 1.35;
+      }
+
+      .certificate-issuer {
+        margin-bottom: 13px;
+      }
+
+      .certificate-credential {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px 14px;
+        color: #66758a;
+        font-size: 10px;
+      }
+
+      .certificate-id {
+        font-family: "SFMono-Regular", Consolas, monospace;
+      }
+
+      .certificate-credential a {
+        color: var(--green-deep);
+        font-weight: 750;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .certificate-credential a:hover {
+        color: #172f57;
       }
 
       .project-card {
@@ -1202,6 +1455,24 @@
         transform: translateY(0);
       }
 
+      .skill-rail.reveal {
+        transform: translateY(16px);
+      }
+
+      .skill-rail.reveal.is-visible {
+        transform: translateY(0);
+      }
+
+      @media (min-width: 1380px) {
+        .skill-rail.reveal {
+          transform: translateY(calc(-50% + 16px));
+        }
+
+        .skill-rail.reveal.is-visible {
+          transform: translateY(-50%);
+        }
+      }
+
       :focus-visible {
         outline: 3px solid #6c9e39;
         outline-offset: 4px;
@@ -1344,8 +1615,36 @@
         }
 
         .projects-grid {
+          gap: 0;
+        }
+
+        .certificate-grid {
           grid-template-columns: 1fr;
-          gap: 15px;
+        }
+
+        .carousel-controls {
+          gap: 4px;
+        }
+
+        .carousel-arrow {
+          min-width: 38px;
+          min-height: 38px;
+        }
+
+        .carousel-autoplay {
+          min-width: 70px;
+          min-height: 38px;
+        }
+
+        .carousel-dots {
+          gap: 0;
+        }
+
+        .carousel-dot {
+          min-width: 24px;
+          min-height: 32px;
+          width: 24px;
+          height: 32px;
         }
 
         .project-visual {
@@ -1413,6 +1712,36 @@
         }
       }
 
+      @media (min-width: 1380px) {
+        .skill-rail {
+          position: fixed;
+          z-index: 12;
+          top: 50%;
+          right: 16px;
+          width: 76px;
+          padding: 7px;
+          margin: 0;
+          overflow: visible;
+          border-radius: 18px;
+          background: rgb(255 255 255 / 92%);
+          box-shadow: 0 12px 32px rgb(20 34 56 / 10%);
+          transform: translateY(-50%);
+          backdrop-filter: blur(12px);
+        }
+
+        .skill-rail-list {
+          width: auto;
+          flex-direction: column;
+          gap: 3px;
+        }
+
+        .skill-rail-item {
+          min-width: 0;
+          min-height: 51px;
+          padding: 5px 2px;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -1433,6 +1762,29 @@
         .project-visual.is-active .community-visual {
           animation: none;
           transform: translateY(-3px);
+        }
+
+        .projects-grid {
+          transition: none;
+        }
+
+        .skill-rail-item {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+
+        .skill-rail.reveal,
+        .skill-rail.reveal.is-visible {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) and (min-width: 1380px) {
+        .skill-rail.reveal,
+        .skill-rail.reveal.is-visible {
+          transform: translateY(-50%);
         }
       }
     </style>
@@ -1457,6 +1809,39 @@
       <symbol id="icon-motion" viewBox="0 0 24 24">
         <path d="m12 2.5 2.65 6.85L21.5 12l-6.85 2.65L12 21.5l-2.65-6.85L2.5 12l6.85-2.65L12 2.5Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/>
       </symbol>
+      <symbol id="icon-docker" viewBox="0 0 32 32">
+        <g fill="currentColor">
+          <rect x="7" y="9" width="5" height="4" rx=".7"/>
+          <rect x="13" y="9" width="5" height="4" rx=".7"/>
+          <rect x="13" y="4" width="5" height="4" rx=".7"/>
+          <rect x="19" y="9" width="5" height="4" rx=".7"/>
+          <rect x="7" y="14" width="5" height="4" rx=".7"/>
+          <rect x="13" y="14" width="5" height="4" rx=".7"/>
+          <rect x="19" y="14" width="5" height="4" rx=".7"/>
+          <path d="M3 18c.6 5.2 4.5 8 10.1 8 7.7 0 12.2-3.1 14.1-9.2-1.6 1-3.1 1-4.4.3-1.2-.7-2.6-.7-3.9 0-1.5.8-3 .8-4.6 0-1.4-.7-2.8-.7-4.1 0-1.4.8-3 .8-4.5.1-1-.5-1.8-.3-2.7.8Z"/>
+        </g>
+      </symbol>
+      <symbol id="icon-python" viewBox="0 0 32 32">
+        <path d="M15.9 3c-6.1 0-5.7 2.6-5.7 2.6v3.2h5.8v1H8.1S4 9.3 4 15.5s3.6 6 3.6 6h2.1v-3c0-2.4 2.1-4.4 4.6-4.4h7.8c1.8 0 3.2-1.5 3.2-3.2V6.4S25.8 3 15.9 3Zm-3.2 3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" fill="currentColor"/>
+        <path d="M16.1 29c6.1 0 5.7-2.6 5.7-2.6v-3.2H16v-1h7.9s4.1.5 4.1-5.7-3.6-6-3.6-6h-2.1v3c0 2.4-2.1 4.4-4.6 4.4h-7.8c-1.8 0-3.2 1.5-3.2 3.2v4.5S6.2 29 16.1 29Zm3.2-3.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" fill="#f3c846"/>
+      </symbol>
+      <symbol id="icon-azure" viewBox="0 0 32 32">
+        <path d="m17.5 4-9.8 19.8 8.6-1.5 4.2-8.2 5.3 10.1-19.8 3L4 25.7 14.7 4h2.8Zm2 14.1 8.5 9.3H18l-2-3.6 3.5-.7Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-fastapi" viewBox="0 0 32 32">
+        <path d="M18.5 2 6 18h8.1L12 30l14-17h-8.2L18.5 2Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-git" viewBox="0 0 32 32">
+        <path d="m27.4 14.5-9.9-9.9a2.1 2.1 0 0 0-3 0L12 7.1l3.2 3.2a2.7 2.7 0 0 1 3.4 3.4l3.1 3.1a2.7 2.7 0 1 1-1.6 1.5L17.2 16v8.2a2.7 2.7 0 1 1-2.1-.1v-8.5a2.7 2.7 0 0 1-1.5-3.5L10.4 9.2l-5.8 5.8a2.1 2.1 0 0 0 0 3l9.9 9.9a2.1 2.1 0 0 0 3 0l9.9-9.9a2.1 2.1 0 0 0 0-3.5ZM15.2 25.7a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5.9-6.8a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm-5.9-6.8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-sql" viewBox="0 0 32 32">
+        <ellipse cx="16" cy="7" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M6 7v17c0 2.2 4.5 4 10 4s10-1.8 10-4V7M6 15c0 2.2 4.5 4 10 4s10-1.8 10-4m-20 8c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="icon-award" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="m8.5 12.2-1 9 4.5-2.5 4.5 2.5-1-9M10 8l1.3 1.3L14.5 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+      </symbol>
     </svg>
 
     <header class="topbar">
@@ -1480,6 +1865,7 @@
           <a href="#work">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
+          <a href="#certifications">Certificates</a>
           <a class="nav-social" href="https://www.linkedin.com/in/suryapratap-singh-umath/" target="_blank" rel="noopener noreferrer">
             <svg class="brand-icon linkedin" aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn
           </a>
@@ -1573,14 +1959,27 @@
       <section class="section wrap" id="work">
         <div class="section-heading reveal">
           <div>
-            <p class="section-kicker">Selected work · 01—03</p>
+            <p class="section-kicker">Selected work · 01—04</p>
             <h2>Built to be useful.</h2>
           </div>
-          <p>A few projects where data quality, clear decisions, and reliable systems come together.</p>
+          <p>Data quality, cloud analytics, and dependable systems — rotating automatically every three seconds.</p>
         </div>
 
-        <div class="projects-grid">
-          <article class="project-card reveal">
+        <aside class="skill-rail reveal" aria-label="Featured technology skills">
+          <ul class="skill-rail-list">
+            <li class="skill-rail-item skill-docker" style="--skill-index:0"><svg aria-hidden="true"><use href="#icon-docker"/></svg><span>Docker</span></li>
+            <li class="skill-rail-item skill-python" style="--skill-index:1"><svg aria-hidden="true"><use href="#icon-python"/></svg><span>Python</span></li>
+            <li class="skill-rail-item skill-azure" style="--skill-index:2"><svg aria-hidden="true"><use href="#icon-azure"/></svg><span>Azure</span></li>
+            <li class="skill-rail-item skill-fastapi" style="--skill-index:3"><svg aria-hidden="true"><use href="#icon-fastapi"/></svg><span>FastAPI</span></li>
+            <li class="skill-rail-item skill-git" style="--skill-index:4"><svg aria-hidden="true"><use href="#icon-git"/></svg><span>Git</span></li>
+            <li class="skill-rail-item skill-sql" style="--skill-index:5"><svg aria-hidden="true"><use href="#icon-sql"/></svg><span>SQL</span></li>
+          </ul>
+        </aside>
+
+        <div class="projects-carousel" role="region" aria-label="Featured projects" aria-roledescription="carousel">
+          <div class="projects-viewport" aria-live="off">
+            <div class="projects-grid">
+          <article class="project-card reveal" role="group" aria-roledescription="slide" aria-label="1 of 4">
             <div class="project-visual">
               <span class="visual-label">Illustrative data observability dashboard</span>
               <button class="visual-toggle" type="button" aria-label="Toggle animation for the data quality preview" aria-pressed="false">
@@ -1614,7 +2013,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" role="group" aria-roledescription="slide" aria-label="2 of 4">
             <div class="project-visual urban">
               <span class="visual-label">Urban mobility / pipeline overview</span>
               <button class="visual-toggle" type="button" aria-label="Toggle animation for the urban mobility preview" aria-pressed="false">
@@ -1644,7 +2043,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" role="group" aria-roledescription="slide" aria-label="3 of 4">
             <div class="project-visual community">
               <span class="visual-label">Community platform / service map</span>
               <button class="visual-toggle" type="button" aria-label="Toggle animation for the community website preview" aria-pressed="false">
@@ -1668,7 +2067,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" role="group" aria-roledescription="slide" aria-label="4 of 4">
             <div class="project-visual" style="background:#e8e9e1">
               <span class="visual-label">Illustrative request validation workflow</span>
               <button class="visual-toggle" type="button" aria-label="Toggle animation for the API validation preview" aria-pressed="false">
@@ -1702,6 +2101,14 @@
               </div>
             </div>
           </article>
+            </div>
+          </div>
+          <div class="carousel-controls" role="group" aria-label="Project carousel controls">
+            <button class="carousel-arrow" type="button" data-project-prev aria-label="Previous project">←</button>
+            <div class="carousel-dots" role="group" aria-label="Choose a project"></div>
+            <button class="carousel-arrow" type="button" data-project-next aria-label="Next project">→</button>
+            <button class="carousel-autoplay" type="button" data-project-autoplay aria-label="Pause automatic project slides">Pause</button>
+          </div>
         </div>
       </section>
 
@@ -1768,14 +2175,19 @@
                 <time>2020 — 2024</time>
               </article>
             </div>
-            <div class="education-item" style="border-bottom:1px solid var(--line)">
-              <div>
-                <h3>Certifications</h3>
-                <p>SQL (Intermediate) — HackerRank · Python Data Structures &amp; Algorithms — Udemy</p>
-              </div>
-            </div>
           </div>
         </div>
+      </section>
+
+      <section class="section wrap" id="certifications">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">Certifications &amp; credentials</p>
+            <h2>Always learning.</h2>
+          </div>
+          <p>Verified learning milestones, with the issuing platforms and credential details where available.</p>
+        </div>
+        <div class="certificate-grid" id="certificate-list" aria-live="polite"></div>
       </section>
 
       <section class="contact wrap" id="contact">
@@ -1815,6 +2227,25 @@
       </div>
     </footer>
 
+    <script type="application/json" id="certificate-data">
+      [
+        {
+          "title": "SQL (Intermediate)",
+          "issuer": "HackerRank",
+          "issued": "",
+          "credentialId": "",
+          "credentialUrl": ""
+        },
+        {
+          "title": "Python Data Structures & Algorithms",
+          "issuer": "Udemy",
+          "issued": "",
+          "credentialId": "",
+          "credentialUrl": ""
+        }
+      ]
+    </script>
+
     <script>
       const menuButton = document.querySelector(".menu-toggle");
       const navigation = document.querySelector("#nav-links");
@@ -1832,6 +2263,213 @@
           menuButton.setAttribute("aria-label", "Open navigation menu");
           navigation.classList.remove("is-open");
         }
+      });
+
+      const carousel = document.querySelector(".projects-carousel");
+      const projectTrack = carousel.querySelector(".projects-grid");
+      const projectSlides = Array.from(projectTrack.querySelectorAll(".project-card"));
+      const projectDots = carousel.querySelector(".carousel-dots");
+      const autoplayButton = carousel.querySelector("[data-project-autoplay]");
+      const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeProject = 0;
+      let autoplayEnabled = !reducedMotionPreference.matches;
+      let carouselTimer = null;
+      let carouselVisible = false;
+      let pointerOverCarousel = false;
+      let focusInCarousel = false;
+
+      const stopAutoplay = () => {
+        window.clearInterval(carouselTimer);
+        carouselTimer = null;
+      };
+
+      const startAutoplay = (force) => {
+        if (
+          !autoplayEnabled ||
+          carouselTimer !== null ||
+          document.hidden ||
+          !carouselVisible ||
+          (!force && (pointerOverCarousel || focusInCarousel))
+        ) {
+          return;
+        }
+
+        carouselTimer = window.setInterval(() => {
+          showProject(activeProject + 1);
+        }, 3000);
+      };
+
+      const updateAutoplayButton = () => {
+        autoplayButton.textContent = autoplayEnabled ? "Pause" : "Play";
+        autoplayButton.setAttribute(
+          "aria-label",
+          autoplayEnabled ? "Pause automatic project slides" : "Play automatic project slides",
+        );
+      };
+
+      const showProject = (index) => {
+        activeProject = (index + projectSlides.length) % projectSlides.length;
+        projectTrack.style.transform = `translateX(-${activeProject * 100}%)`;
+
+        projectSlides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === activeProject;
+          slide.setAttribute("aria-label", `${slideIndex + 1} of ${projectSlides.length}`);
+          slide.setAttribute("aria-hidden", String(!isActive));
+          slide.inert = !isActive;
+          projectDots.children[slideIndex].setAttribute("aria-current", String(isActive));
+        });
+      };
+
+      projectSlides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+        dot.className = "carousel-dot";
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Show project ${index + 1}`);
+        dot.addEventListener("click", () => {
+          showProject(index);
+          stopAutoplay();
+          startAutoplay(false);
+        });
+        projectDots.append(dot);
+      });
+
+      carousel.querySelector("[data-project-prev]").addEventListener("click", () => {
+        showProject(activeProject - 1);
+        stopAutoplay();
+        startAutoplay(false);
+      });
+
+      carousel.querySelector("[data-project-next]").addEventListener("click", () => {
+        showProject(activeProject + 1);
+        stopAutoplay();
+        startAutoplay(false);
+      });
+
+      autoplayButton.addEventListener("click", () => {
+        autoplayEnabled = !autoplayEnabled;
+        updateAutoplayButton();
+        stopAutoplay();
+        startAutoplay(autoplayEnabled);
+      });
+
+      carousel.addEventListener("pointerenter", () => {
+        pointerOverCarousel = true;
+        stopAutoplay();
+      });
+
+      carousel.addEventListener("pointerleave", () => {
+        pointerOverCarousel = false;
+        startAutoplay(false);
+      });
+
+      carousel.addEventListener("focusin", () => {
+        focusInCarousel = true;
+        stopAutoplay();
+      });
+
+      carousel.addEventListener("focusout", () => {
+        window.setTimeout(() => {
+          focusInCarousel = carousel.contains(document.activeElement);
+          startAutoplay(false);
+        }, 0);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopAutoplay();
+        } else {
+          startAutoplay(false);
+        }
+      });
+
+      const carouselObserver = "IntersectionObserver" in window
+        ? new IntersectionObserver(([entry]) => {
+            carouselVisible = entry.isIntersecting;
+            if (carouselVisible) {
+              startAutoplay(false);
+            } else {
+              stopAutoplay();
+            }
+          }, { threshold: 0.15 })
+        : null;
+
+      if (carouselObserver) {
+        carouselObserver.observe(carousel);
+      } else {
+        carouselVisible = true;
+      }
+
+      reducedMotionPreference.addEventListener("change", (event) => {
+        if (event.matches) {
+          autoplayEnabled = false;
+          stopAutoplay();
+        }
+        updateAutoplayButton();
+        startAutoplay(false);
+      });
+
+      showProject(0);
+      updateAutoplayButton();
+      startAutoplay(false);
+
+      const certificateList = document.querySelector("#certificate-list");
+      const certificates = JSON.parse(document.querySelector("#certificate-data").textContent);
+
+      certificates.forEach((certificate) => {
+        const card = document.createElement("article");
+        card.className = "certificate-card reveal";
+
+        const top = document.createElement("div");
+        top.className = "certificate-card-top";
+        const award = document.createElement("span");
+        award.className = "certificate-award";
+        award.setAttribute("aria-hidden", "true");
+        award.innerHTML = '<svg><use href="#icon-award"></use></svg>';
+        top.append(award);
+
+        if (certificate.issued) {
+          const date = document.createElement("time");
+          date.className = "certificate-date";
+          date.textContent = certificate.issued;
+          top.append(date);
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = certificate.title;
+        const issuer = document.createElement("p");
+        issuer.className = "certificate-issuer";
+        issuer.textContent = certificate.issuer;
+        card.append(top, title, issuer);
+
+        if (certificate.credentialId || certificate.credentialUrl) {
+          const credential = document.createElement("div");
+          credential.className = "certificate-credential";
+
+          if (certificate.credentialId) {
+            const id = document.createElement("span");
+            id.className = "certificate-id";
+            id.textContent = `Credential ID: ${certificate.credentialId}`;
+            credential.append(id);
+          }
+
+          if (certificate.credentialUrl) {
+            const url = new URL(certificate.credentialUrl);
+            if (url.protocol !== "https:") {
+              throw new Error(`The credential URL for "${certificate.title}" must use HTTPS.`);
+            }
+
+            const link = document.createElement("a");
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Verify credential ↗";
+            credential.append(link);
+          }
+
+          card.append(credential);
+        }
+
+        certificateList.append(card);
       });
 
       document.querySelectorAll(".visual-toggle").forEach((button) => {
